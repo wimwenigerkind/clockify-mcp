@@ -1,7 +1,7 @@
 version: 2
 updates:
-  # Enable version updates for bun
-  - package-ecosystem: "bun"
+  # Enable version updates for Go modules
+  - package-ecosystem: "gomod"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -20,17 +20,8 @@ updates:
     assignees:
       - "wimwenigerkind"
     groups:
-      # Group all production dependencies
-      production-dependencies:
+      go-modules:
         applies-to: version-updates
-        dependency-type: "production"
-        update-types:
-          - "minor"
-          - "patch"
-      # Group all development dependencies
-      development-dependencies:
-        applies-to: version-updates
-        dependency-type: "development"
         update-types:
           - "minor"
           - "patch"
