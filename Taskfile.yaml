@@ -1,51 +1,51 @@
 version: '3'
 
 tasks:
-  install:
-    desc: Install dependencies
-    cmds:
-      - bun install
-
   build:
-    desc: Build the TypeScript project
+    desc: Build the server into bin/
     cmds:
-      - bun run build
+      - go build -o bin/ ./cmd/clockify-mcp
 
   clean:
     desc: Remove the build directory
     cmds:
-      - rm -rf build
+      - rm -rf bin
+
+  vet:
+    desc: Vet the code
+    cmds:
+      - go vet ./...
 
   lint:
-    desc: Run ESLint
+    desc: Run golangci-lint
     cmds:
-      - bun run lint
+      - golangci-lint run ./...
 
-  format:
-    desc: Format code with Prettier
+  fmt:
+    desc: Format the code
     cmds:
-      - bun run format
+      - gofmt -w .
 
-  format-check:
-    desc: Check code formatting
+  tidy:
+    desc: Tidy the module
     cmds:
-      - bun run format:check
-
-  license-check:
-    desc: Check dependency licenses
-    cmds:
-      - bun run license:check
+      - go mod tidy
 
   test:
-    desc: Run all checks (build, lint, format, license)
+    desc: Run the tests with the race detector
+    cmds:
+      - go test -race ./...
+
+  check:
+    desc: Run all checks (build, vet, lint, test)
     cmds:
       - task: build
+      - task: vet
       - task: lint
-      - task: format-check
-      - task: license-check
+      - task: test
 
   inspector:
     desc: Run the MCP Inspector against the built server
     deps: [build]
     cmds:
-      - bunx --yes @modelcontextprotocol/inspector node build/index.js
+      - bunx --yes @modelcontextprotocol/inspector ./bin/clockify-mcp
